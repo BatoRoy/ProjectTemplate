@@ -9,7 +9,7 @@
 # though in practice `bato deploy build` does it for you.
 
 # ── Stage 1: build ──────────────────────────────────────────
-FROM golang:1.22-alpine AS build
+FROM golang:1.27-alpine AS build
 WORKDIR /src
 COPY go.mod ./
 # No external modules in the template. Copy go.sum too if you ever add any.
@@ -19,7 +19,7 @@ ARG VERSION=docker
 RUN CGO_ENABLED=0 go build -ldflags "-s -w -X main.Version=${VERSION}" -o /app-server .
 
 # ── Stage 2: runtime ────────────────────────────────────────
-FROM alpine:3.20
+FROM alpine:3.24
 RUN apk add --no-cache ca-certificates wget && adduser -D -u 10001 app
 WORKDIR /app
 COPY --from=build /app-server /usr/local/bin/app-server
