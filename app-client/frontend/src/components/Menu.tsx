@@ -27,7 +27,8 @@ export const MenuList = forwardRef<HTMLDivElement, MenuListProps>(function MenuL
       ref={ref}
       role="menu"
       className="bg-app-card border border-app-lineStrong rounded-xl shadow-app-lg p-1
-                 min-w-[12rem] text-sm animate-scale-in overflow-hidden"
+                 min-w-[12rem] text-sm animate-scale-in overflow-hidden
+                 max-app:max-w-[calc(100vw-1rem)] max-app:max-h-[60dvh] max-app:overflow-y-auto max-app:overscroll-contain"
     >
       {items.map((item, i) => {
         if (!isAction(item)) {
@@ -44,7 +45,7 @@ export const MenuList = forwardRef<HTMLDivElement, MenuListProps>(function MenuL
             onMouseEnter={() => onHover?.(i)}
             onClick={() => !item.disabled && onSelect(item)}
             className={clsx(
-              'w-full flex items-center gap-2.5 px-2.5 h-8 rounded-md text-[13px] text-left transition-colors',
+              'w-full flex items-center gap-2.5 px-2.5 h-8 max-app:h-11 rounded-md text-[13px] max-app:text-[15px] text-left transition-colors',
               item.disabled && 'opacity-40 cursor-not-allowed',
               !item.disabled && item.danger && 'text-app-red',
               !item.disabled && !item.danger && 'text-app-subtext',

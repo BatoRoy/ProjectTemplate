@@ -33,7 +33,7 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(functi
   }
   const bump = (dir: 1 | -1) => onChange(clamp((Number.isFinite(value) ? value : 0) + dir * step))
 
-  const btn = 'flex items-center justify-center w-7 text-app-muted hover:text-app-text disabled:opacity-40 disabled:hover:text-app-muted transition-colors'
+  const btn = 'flex items-center justify-center w-7 max-app:w-11 max-app:self-stretch text-app-muted hover:text-app-text disabled:opacity-40 disabled:hover:text-app-muted transition-colors'
 
   return (
     <Field label={label} hint={hint} error={error} required={required} htmlFor={id} className={className}>

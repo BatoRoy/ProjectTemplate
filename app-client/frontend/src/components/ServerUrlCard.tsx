@@ -40,13 +40,13 @@ export function ServerUrlCard() {
           onChange={e => { setUrl(e.target.value); setTest('idle') }}
           placeholder={DEFAULT_BACKEND}
           spellCheck={false}
-          className={clsx(controlClasses(), 'h-9 px-3 font-mono text-xs')}
+          className={clsx(controlClasses(), 'h-9 max-app:h-11 px-3 font-mono text-xs')}
         />
-        <Button variant="secondary" size="icon" className="!h-9 !w-9 flex-shrink-0" onClick={runTest}
+        <Button variant="secondary" size="icon" className="!h-9 !w-9 max-app:!h-11 max-app:!w-11 flex-shrink-0" onClick={runTest}
           disabled={test === 'testing'} title="Test connection" aria-label="Test connection">
           <Plug size={14} />
         </Button>
-        <Button size="icon" className="!h-9 !w-9 flex-shrink-0" onClick={save}
+        <Button size="icon" className="!h-9 !w-9 max-app:!h-11 max-app:!w-11 flex-shrink-0" onClick={save}
           disabled={!dirty && !saved} title="Save" aria-label="Save server address">
           {saved ? <Check size={14} /> : <Save size={14} />}
         </Button>

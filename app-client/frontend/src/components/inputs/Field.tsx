@@ -35,9 +35,9 @@ export function Field({ label, hint, error, required, htmlFor, children, classNa
 // Shared control sizing used across inputs.
 export type FieldSize = 'sm' | 'md' | 'lg'
 export const sizeClasses: Record<FieldSize, string> = {
-  sm: 'px-2.5 py-1.5 text-xs',
-  md: 'px-3 py-2 text-sm',
-  lg: 'px-3.5 py-2.5 text-sm',
+  sm: 'px-2.5 py-1.5 text-xs max-app:min-h-11',
+  md: 'px-3 py-2 text-sm max-app:min-h-11',
+  lg: 'px-3.5 py-2.5 text-sm max-app:min-h-11',
 }
 
 // Base look for text controls, shared with <Input> in Modal.tsx. The fill is

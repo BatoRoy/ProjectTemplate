@@ -16,7 +16,7 @@ interface AppOptionsModalProps {
 // Settings row: label (+ description) on the left, the control on the right.
 function Row({ label, description, children }: { label: string; description?: string; children: ReactNode }) {
   return (
-    <div className="flex items-center justify-between gap-6 py-3.5">
+    <div className="flex items-center justify-between gap-6 py-3.5 max-app:flex-wrap max-app:gap-y-2.5">
       <div className="min-w-0">
         <p className="text-[13px] font-medium text-app-text">{label}</p>
         {description && <p className="text-xs text-app-muted mt-0.5">{description}</p>}
@@ -62,7 +62,7 @@ export function AppOptionsModal({ onClose }: AppOptionsModalProps) {
               onClick={() => setAccent(s.hex)}
               style={{ background: s.hex, color: glyphColor(s.hex) }}
               className={clsx(
-                'w-7 h-7 rounded-full flex items-center justify-center transition-transform hover:scale-110',
+                'w-7 h-7 max-app:w-11 max-app:h-11 rounded-full flex items-center justify-center transition-transform hover:scale-110',
                 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-app-accentBright focus-visible:ring-offset-2 focus-visible:ring-offset-app-card',
                 active && 'ring-2 ring-app-text/80 ring-offset-2 ring-offset-app-card',
               )}
@@ -74,11 +74,11 @@ export function AppOptionsModal({ onClose }: AppOptionsModalProps) {
         {/* Custom color */}
         <label
           title="Custom color"
-          className="relative w-7 h-7 rounded-full cursor-pointer overflow-hidden ring-1 ring-inset ring-app-line"
+          className="relative w-7 h-7 max-app:w-11 max-app:h-11 rounded-full cursor-pointer overflow-hidden ring-1 ring-inset ring-app-line"
           style={{ background: 'conic-gradient(from 0deg, #f43f5e, #f59e0b, #10b981, #06b6d4, #6366f1, #d946ef, #f43f5e)' }}
         >
           <input type="color" value={accent} onChange={e => setAccent(e.target.value)} aria-label="Custom accent color"
-            className="absolute inset-0 opacity-0 cursor-pointer" />
+            className="absolute inset-0 opacity-0 cursor-pointer max-app:w-full max-app:h-full" />
         </label>
         <span className="ml-auto font-mono text-[11px] text-app-muted">{accent}</span>
       </div>

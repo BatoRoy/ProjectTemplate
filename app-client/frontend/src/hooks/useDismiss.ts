@@ -30,10 +30,15 @@ export function useDismiss(
       if (escape && e.key === 'Escape') onClose()
     }
 
+    // Scrolling the panel's own list is not scrolling away from it.
+    const onScroll = (e: Event) => {
+      if (!ref.current?.contains(e.target as Node)) onClose()
+    }
+
     window.addEventListener('pointerdown', onPointerDown, true)
     window.addEventListener('keydown', onKey)
     if (scroll) {
-      window.addEventListener('scroll', onClose, true)
+      window.addEventListener('scroll', onScroll, true)
       window.addEventListener('resize', onClose)
       window.addEventListener('blur', onClose)
     }
@@ -41,7 +46,7 @@ export function useDismiss(
       window.removeEventListener('pointerdown', onPointerDown, true)
       window.removeEventListener('keydown', onKey)
       if (scroll) {
-        window.removeEventListener('scroll', onClose, true)
+        window.removeEventListener('scroll', onScroll, true)
         window.removeEventListener('resize', onClose)
         window.removeEventListener('blur', onClose)
       }

@@ -49,7 +49,7 @@ function Shell() {
 
   return (
     <ErrorBoundary>
-      <div className="flex h-screen bg-app-bg text-app-text">
+      <div className="flex h-full bg-app-bg text-app-text">
         <Sidebar
           view={view}
           onNavigate={setView}

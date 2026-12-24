@@ -2,7 +2,7 @@
 //   import { Button, DatePicker, KanbanBoard, useToast } from '../components'
 
 // ── Core / overlays ─────────────────────────────────────────
-export { Modal, Input, Button, focusRing } from './Modal'
+export { Modal, ModalActions, Input, Button, focusRing } from './Modal'
 export { ToastContainer } from './Toast'
 export { ContextMenu } from './ContextMenu'
 export { Dropdown, Select } from './Dropdown'
