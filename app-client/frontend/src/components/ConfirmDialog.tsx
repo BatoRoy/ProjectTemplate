@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Modal, Button } from './Modal'
+import { Modal, ModalActions, Button } from './Modal'
 
 interface ConfirmDialogProps {
   title: string
@@ -33,12 +33,12 @@ export function ConfirmDialog({
   return (
     <Modal title={title} onClose={onClose} width="max-w-sm">
       <p className="text-sm text-app-subtext leading-relaxed">{message}</p>
-      <div className="flex justify-end gap-2 mt-6">
+      <ModalActions className="mt-6">
         <Button variant="secondary" onClick={onClose}>{cancelLabel}</Button>
         <Button variant={danger ? 'danger' : 'primary'} loading={loading} onClick={onConfirm}>
           {confirmLabel}
         </Button>
-      </div>
+      </ModalActions>
     </Modal>
   )
 }

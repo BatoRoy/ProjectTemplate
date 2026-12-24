@@ -49,14 +49,16 @@ export function Dropdown({ trigger, items, align = 'left', className }: Dropdown
         if (item && isAction(item) && !item.disabled) select(item)
       }
     }
+    // Scrolling a long menu is not scrolling away from it.
+    const onScroll = (e: Event) => { if (!menuRef.current?.contains(e.target as Node)) close() }
     window.addEventListener('pointerdown', onPointerDown, true)
     window.addEventListener('keydown', onKey)
-    window.addEventListener('scroll', close, true)
+    window.addEventListener('scroll', onScroll, true)
     window.addEventListener('resize', close)
     return () => {
       window.removeEventListener('pointerdown', onPointerDown, true)
       window.removeEventListener('keydown', onKey)
-      window.removeEventListener('scroll', close, true)
+      window.removeEventListener('scroll', onScroll, true)
       window.removeEventListener('resize', close)
     }
   }, [open, items, activeIndex])
@@ -73,7 +75,7 @@ export function Dropdown({ trigger, items, align = 'left', className }: Dropdown
         type="button"
         onClick={() => { setActiveIndex(-1); setOpen(o => !o) }}
         className={clsx(
-          'flex items-center gap-2 px-3 py-2 rounded-lg border border-app-control bg-app-bg/50 text-sm',
+          'flex items-center gap-2 px-3 py-2 max-app:min-h-11 rounded-lg border border-app-control bg-app-bg/50 text-sm',
           'text-app-subtext hover:text-app-text hover:border-app-accentBright transition-colors',
           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-app-accentBright',
           className,

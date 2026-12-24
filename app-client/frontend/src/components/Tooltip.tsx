@@ -17,14 +17,19 @@ interface TooltipProps {
 // so it works with any child — including components that don't forward refs.
 // Positioning goes through computePosition (lib/floating), so the bubble flips to
 // the opposite side when cramped and is clamped to stay fully on-screen.
+// Never on a touch: a tap counts as hovering until the next tap elsewhere, so
+// the bubble would stay behind on top of whatever the tap opened. What a phone
+// needs to know therefore has to be on the page too.
 export function Tooltip({ content, children, side = 'top', delay = 400 }: TooltipProps) {
   const anchorRef = useRef<HTMLSpanElement>(null)
   const tipRef = useRef<HTMLDivElement>(null)
   const timer = useRef<number>()
+  const touch = useRef(false)
   const [open, setOpen] = useState(false)
   const [coords, setCoords] = useState({ x: 0, y: 0 })
 
   const show = useCallback(() => {
+    if (touch.current) return
     timer.current = window.setTimeout(() => setOpen(true), delay)
   }, [delay])
 
@@ -47,6 +52,7 @@ export function Tooltip({ content, children, side = 'top', delay = 400 }: Toolti
       <span
         ref={anchorRef}
         className="inline-flex"
+        onPointerEnter={e => { touch.current = e.pointerType === 'touch' }}
         onMouseEnter={show}
         onMouseLeave={hide}
         onFocus={show}

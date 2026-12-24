@@ -77,12 +77,12 @@ export function Combobox<T extends string | number>({
               onChange={e => { setQuery(e.target.value); setActive(0) }}
               onKeyDown={onKeyDown}
               placeholder={searchPlaceholder}
-              className="w-full bg-app-bg/50 border border-app-control rounded-md pl-8 pr-2 py-1.5 text-sm text-app-text
+              className="w-full bg-app-bg/50 border border-app-control rounded-md pl-8 pr-2 py-1.5 max-app:min-h-11 text-sm text-app-text
                          placeholder:text-app-muted focus:outline-none focus:border-app-accentBright focus:ring-4 focus:ring-app-accent/15"
             />
           </div>
         </div>
-        <div className="max-h-60 overflow-y-auto py-1">
+        <div className="max-h-60 overflow-y-auto overscroll-contain py-1">
           {filtered.length === 0 && <div className="px-3 py-2 text-sm text-app-muted">No results</div>}
           {filtered.map((opt, i) => {
             const selected = opt.value === value
@@ -95,7 +95,7 @@ export function Combobox<T extends string | number>({
                 onMouseEnter={() => setActive(i)}
                 onClick={() => choose(opt)}
                 className={clsx(
-                  'w-full flex items-center gap-2.5 px-3 py-1.5 text-sm text-left transition-colors',
+                  'w-full flex items-center gap-2.5 px-3 py-1.5 max-app:min-h-11 text-sm text-left transition-colors',
                   opt.disabled && 'opacity-40 cursor-not-allowed',
                   i === active && !opt.disabled ? 'bg-app-accent/15 text-app-accentBright' : 'text-app-subtext',
                 )}

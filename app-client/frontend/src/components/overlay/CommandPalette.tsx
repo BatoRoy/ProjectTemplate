@@ -59,9 +59,9 @@ export function CommandPalette({ open, onClose, commands, placeholder = 'Type a 
   let idx = -1
 
   return createPortal(
-    <div className="fixed inset-0 z-50 flex items-start justify-center pt-[12vh] bg-black/50 backdrop-blur-sm animate-fade-in" onClick={onClose}>
+    <div className="fixed inset-0 z-50 flex items-start justify-center pt-[12vh] max-app:pt-[calc(0.5rem+env(safe-area-inset-top))] bg-black/50 backdrop-blur-sm animate-fade-in" onClick={onClose}>
       <div
-        className="w-full max-w-lg mx-4 bg-app-card rounded-2xl shadow-app-lg overflow-hidden animate-scale-in"
+        className="w-full max-w-lg mx-4 max-app:mx-2 bg-app-card rounded-2xl shadow-app-lg overflow-hidden animate-scale-in"
         onClick={e => e.stopPropagation()}
       >
         <div className="flex items-center gap-2.5 px-4 border-b border-app-line">
@@ -75,7 +75,7 @@ export function CommandPalette({ open, onClose, commands, placeholder = 'Type a 
             className="flex-1 bg-transparent py-3.5 text-sm text-app-text placeholder:text-app-muted focus:outline-none"
           />
         </div>
-        <div ref={listRef} className="max-h-80 overflow-y-auto p-2">
+        <div ref={listRef} className="max-h-80 max-app:max-h-[min(20rem,45dvh)] overflow-y-auto overscroll-contain p-2">
           {filtered.length === 0 && <div className="px-4 py-6 text-center text-sm text-app-muted">No commands found</div>}
           {filtered.map(c => {
             idx++
@@ -91,7 +91,7 @@ export function CommandPalette({ open, onClose, commands, placeholder = 'Type a 
                   onMouseEnter={() => setActive(i)}
                   onClick={() => run(c)}
                   className={clsx(
-                    'w-full flex items-center gap-3 px-2.5 h-9 rounded-lg text-[13px] text-left transition-colors',
+                    'w-full flex items-center gap-3 px-2.5 h-9 max-app:h-11 rounded-lg text-[13px] max-app:text-[15px] text-left transition-colors',
                     i === active ? 'bg-app-text/[0.07] text-app-text' : 'text-app-subtext',
                   )}
                 >

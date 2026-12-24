@@ -3,6 +3,7 @@ import type { ReactNode, ButtonHTMLAttributes, InputHTMLAttributes } from 'react
 import { X } from 'lucide-react'
 import clsx from 'clsx'
 import { Field, controlClasses, sizeClasses } from './inputs/Field'
+import { useVisibleArea } from '../hooks/useVisibleArea'
 
 interface ModalProps {
   title: string
@@ -46,6 +47,7 @@ const stack: symbol[] = []
 export function Modal({ title, onClose, children, width = 'max-w-md', description, icon }: ModalProps) {
   const panel = useRef<HTMLDivElement>(null)
   const titleId = useId()
+  const area = useVisibleArea()
   const token = useRef(Symbol('modal'))
 
   // Latest onClose without re-running the key/focus effects on every render.
@@ -136,7 +138,8 @@ export function Modal({ title, onClose, children, width = 'max-w-md', descriptio
 
   return (
     <div
-      className="fixed inset-0 z-40 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-fade-in"
+      className="fixed inset-0 z-40 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-fade-in max-app:px-2 max-app:pt-[max(0.5rem,env(safe-area-inset-top))] max-app:pb-[max(0.5rem,env(safe-area-inset-bottom))]"
+      style={area}
       onMouseDown={onBackdropDown}
       onMouseUp={onBackdropUp}
     >
@@ -146,20 +149,37 @@ export function Modal({ title, onClose, children, width = 'max-w-md', descriptio
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className={`w-full ${width} max-h-[85vh] flex flex-col bg-app-card rounded-2xl shadow-app-lg animate-scale-in outline-none`}
+        className={`w-full ${width} max-h-[85vh] max-app:max-h-full flex flex-col bg-app-card rounded-2xl shadow-app-lg animate-scale-in outline-none`}
       >
-        <div className="flex items-start gap-4 px-6 pt-5 pb-4 border-b border-app-line">
+        <div className="flex items-start gap-4 px-6 pt-5 pb-4 border-b border-app-line max-app:px-4 max-app:pt-4 max-app:pb-3">
           {icon}
           <div className="flex-1 min-w-0 self-center">
             <h2 id={titleId} className="text-base font-semibold text-app-text">{title}</h2>
             {description && <p className="text-[13px] text-app-subtext mt-0.5">{description}</p>}
           </div>
-          <Button variant="ghost" size="icon" onClick={onClose} aria-label="Close dialog" className="-mr-2 flex-shrink-0">
+          <Button variant="ghost" size="icon" onClick={onClose} aria-label="Close dialog" className="-mr-2 flex-shrink-0 max-app:-mt-1.5">
             <X size={16} />
           </Button>
         </div>
-        <div className="flex-1 overflow-y-auto px-6 py-5">{children}</div>
+        <div className="flex-1 overflow-y-auto px-6 py-5 max-app:px-4 max-app:py-4 overscroll-contain">{children}</div>
       </div>
+    </div>
+  )
+}
+
+/**
+ * The buttons at the end of a dialog. On a phone they are wide and stay at the
+ * bottom edge while a long form scrolls under them, also above the keyboard.
+ */
+export function ModalActions({ children, className }: { children: ReactNode; className?: string }) {
+  return (
+    <div data-actions className={clsx(
+      'flex justify-end gap-2',
+      'max-app:sticky max-app:-bottom-4 max-app:z-10 max-app:-mx-4 max-app:!-mb-4 max-app:gap-3 max-app:px-4 max-app:py-3',
+      'max-app:rounded-b-2xl max-app:border-t max-app:border-app-line max-app:bg-app-card max-app:[&>*]:flex-1',
+      className,
+    )}>
+      {children}
     </div>
   )
 }
@@ -206,9 +226,9 @@ const buttonVariants: Record<ButtonVariant, string> = {
 }
 
 const buttonSizes: Record<ButtonSize, string> = {
-  sm:   'h-8 px-3 text-xs',
-  md:   'h-9 px-4 text-[13px]',
-  icon: 'h-8 w-8',
+  sm:   'h-8 px-3 text-xs max-app:h-11 max-app:px-3.5 max-app:text-[13px]',
+  md:   'h-9 px-4 text-[13px] max-app:h-11 max-app:text-sm',
+  icon: 'h-8 w-8 max-app:h-11 max-app:w-11',
 }
 
 // Shared keyboard focus ring: the contrast-safe accent, offset from the control.

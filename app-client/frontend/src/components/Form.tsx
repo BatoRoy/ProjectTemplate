@@ -21,7 +21,7 @@ interface SwitchProps {
 
 export function Switch({ checked, onChange, label, ariaLabel, disabled }: SwitchProps) {
   return (
-    <label className={clsx('flex items-center gap-2.5 select-none', disabled ? 'opacity-50' : 'cursor-pointer')}>
+    <label className={clsx('flex items-center gap-2.5 select-none max-app:min-h-11', disabled ? 'opacity-50' : 'cursor-pointer')}>
       <button
         type="button"
         role="switch"
@@ -30,15 +30,15 @@ export function Switch({ checked, onChange, label, ariaLabel, disabled }: Switch
         disabled={disabled}
         onClick={() => onChange(!checked)}
         className={clsx(
-          'relative w-9 h-5 rounded-full transition-colors duration-200 flex-shrink-0',
+          'relative w-9 h-5 max-app:w-12 max-app:h-7 rounded-full transition-colors duration-200 flex-shrink-0',
           checked ? 'bg-app-accent' : 'bg-app-control',
           focusRing,
         )}
       >
         <span
           className={clsx(
-            'absolute top-0.5 left-0.5 w-4 h-4 rounded-full bg-white shadow-[0_1px_3px_rgb(0_0_0/0.3)] transition-transform duration-200',
-            checked && 'translate-x-4',
+            'absolute top-0.5 left-0.5 w-4 h-4 max-app:w-6 max-app:h-6 rounded-full bg-white shadow-[0_1px_3px_rgb(0_0_0/0.3)] transition-transform duration-200',
+            checked && 'translate-x-4 max-app:translate-x-5',
           )}
         />
       </button>
@@ -65,7 +65,7 @@ interface CheckboxProps {
 export function Checkbox({ checked, onChange, label, disabled, indeterminate, className }: CheckboxProps) {
   const filled = checked || indeterminate
   return (
-    <label className={clsx('flex items-center gap-2.5 select-none', disabled ? 'opacity-50' : 'cursor-pointer', className)}>
+    <label className={clsx('flex items-center gap-2.5 select-none max-app:min-h-11', disabled ? 'opacity-50' : 'cursor-pointer', className)}>
       <button
         type="button"
         role="checkbox"
@@ -73,7 +73,7 @@ export function Checkbox({ checked, onChange, label, disabled, indeterminate, cl
         disabled={disabled}
         onClick={() => onChange(!checked)}
         className={clsx(
-          'w-4 h-4 rounded border flex items-center justify-center transition-colors flex-shrink-0',
+          'w-4 h-4 max-app:w-5 max-app:h-5 rounded border flex items-center justify-center transition-colors flex-shrink-0',
           focusRing,
           filled
             ? 'bg-app-accent border-app-accent text-app-accentInk'
