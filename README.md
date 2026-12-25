@@ -312,8 +312,9 @@ bato stays local (`make publish-client`): it needs the MinIO credentials and the
 - **Frontend ↔ backend** goes over HTTP via `src/lib/bridge.ts` (default `http://localhost:8080`).
 - **Frontend ↔ OS** (file dialogs, settings store, file I/O, native notifications) goes through the Electron preload
   bridge, typed in `src/lib/electron.d.ts` and implemented in `electron/main.js`.
-- **Backend** uses a plain `http.ServeMux` with a CORS middleware
-  (`app-server/internal/api/server.go`). Add routes in `registerRoutes`.
+- **Backend** uses a plain `http.ServeMux`. Add routes in `registerRoutes`
+  (`app-server/internal/api/server.go`). Websites are refused (`guard.go`), so
+  never let a GET change anything: a browser doesn't always say who sent one.
 - **Middle-click autoscroll** comes from [BatoScroll](https://github.com/BatoRoy/BatoScroll):
   `electron/main.js` calls `require('./batoscroll').attach(win)`, which injects the engine on
   every page load. `electron/batoscroll.js` is a **generated, vendored** file. Don't edit it;
@@ -522,8 +523,9 @@ const menu = useContextMenu()
 - **Frontend ↔ backend** goes through `bato_shell::http::Http` on worker threads (5 s timeout,
   the system CA store, so `https://*.bato.lan` works). The address is `BATO_BACKEND_URL`, else
   the one saved in App Options, else a bundled server, else `http://localhost:8080`.
-- **Backend** uses a plain `http.ServeMux` with a CORS middleware
-  (`app-server/internal/api/server.go`). Add routes in `registerRoutes`.
+- **Backend** uses a plain `http.ServeMux`. Add routes in `registerRoutes`
+  (`app-server/internal/api/server.go`). Websites are refused (`guard.go`), so
+  never let a GET change anything: a browser doesn't always say who sent one.
 - **Middle-click autoscroll** (BatoScroll) is built into the kit's scroller and reads the
   shared `~/.config/bato/batoscroll.json`.
 - **Patched crates.** `[patch.crates-io]` in `app-client-native/Cargo.toml` pulls five patched
@@ -905,8 +907,8 @@ If you port a large batch, update the SHA in `.template` so the next diff starts
   HEALTHCHECK calls it anonymously — and `/api/info` ships gated as the worked
   example. `/api/auth/me` reports the caller's role so a UI can render
   accordingly. The client is on its own for obtaining a token; a browser UI on a
-  `.bato.lan` host gets the SSO cookie for free, and `corsMiddleware` then has to
-  stop using `*` (see the warning on it).
+  `.bato.lan` host gets the SSO cookie for free, and `browserGuard` (`guard.go`)
+  keeps pages on the other `.bato.lan` hosts from using it.
 
   For a service that genuinely needs no auth, drop `BATO_AUTH_URL` from
   `deploy.env`, unwrap the `s.require(...)` calls, and remove the loopback bind in
