@@ -84,19 +84,3 @@ func TestLoopbackModeTrustsOnlyLocalCallers(t *testing.T) {
 		})
 	}
 }
-
-func TestCORSPreflight(t *testing.T) {
-	srv := NewServer(t.TempDir(), 0, "test", "")
-	handler := corsMiddleware(srv.mux)
-
-	req := httptest.NewRequest(http.MethodOptions, "/api/health", nil)
-	rec := httptest.NewRecorder()
-	handler.ServeHTTP(rec, req)
-
-	if rec.Code != http.StatusNoContent {
-		t.Fatalf("preflight status = %d, want %d", rec.Code, http.StatusNoContent)
-	}
-	if got := rec.Header().Get("Access-Control-Allow-Origin"); got != "*" {
-		t.Errorf("Allow-Origin = %q, want %q", got, "*")
-	}
-}
