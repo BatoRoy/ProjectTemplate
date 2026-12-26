@@ -61,7 +61,8 @@ async function apiFetch<T = unknown>(baseUrl: string, path: string, opts?: Reque
   const url = `${baseUrl}${path}`
   // In the desktop app, route through the main process (Node) so requests aren't
   // subject to the renderer's CORS / Private-Network-Access rules — needed to
-  // reach a backend on a private LAN IP from a packaged (file://) build. In a
+  // reach a backend on a private LAN IP from a packaged (file://) build, whose
+  // own requests the server refuses like any website's (guard.go). In a
   // plain browser (vite preview / hub web view) electronAPI is absent, so fetch.
   const api = window.electronAPI
   if (api?.apiRequest) {

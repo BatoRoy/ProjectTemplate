@@ -310,6 +310,8 @@ bato stays local (`make publish-client`): it needs the MinIO credentials and the
   remove the `color-scheme` lines when you edit the palette.** Prefer the `Checkbox` / `RadioGroup`
   components regardless — they add labels, focus rings and an indeterminate state.
 - **Frontend ↔ backend** goes over HTTP via `src/lib/bridge.ts` (default `http://localhost:8080`).
+  Always go through it: in the packaged app it asks from the main process. A `fetch` or
+  WebSocket of the page itself looks like a website's to the server, which refuses it.
 - **Frontend ↔ OS** (file dialogs, settings store, file I/O, native notifications) goes through the Electron preload
   bridge, typed in `src/lib/electron.d.ts` and implemented in `electron/main.js`.
 - **Backend** uses a plain `http.ServeMux`. Add routes in `registerRoutes`
